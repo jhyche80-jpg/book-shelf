@@ -1,14 +1,17 @@
-require('dotevn').config()
+// Load environment variables
+require('dotenv').config() //  fixed typo
+
 const mongoose = require('mongoose')
 
+// Get MongoDB connection string from .env
 const URI = process.env.MONGODB_URL
 
-
-function Connection() {
+// Function to connect to MongoDB
+function connectDB() {
     mongoose.connect(URI)
-        .then(() => console.log('Successfully connected to MongoDB!'))
-        .catch((error) => console.error('connection error', error))
-
+        .then(() => console.log(' Successfully connected to MongoDB!'))
+        .catch((error) => console.error(' MongoDB connection error:', error))
 }
 
-module.exports = Connection()
+// Export the function, do not call it here
+module.exports = connectDB
